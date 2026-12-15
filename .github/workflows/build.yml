@@ -126,7 +126,7 @@ jobs:
                   print(line)
           PY
 
-          cat > "$HOME/.config/godot/editor_settings-4.tres" <<SETTINGS
+          cat > "$HOME/.config/godot/editor_settings-4.3.tres" <<SETTINGS
           [gd_resource type="EditorSettings" format=3]
 
           [resource]
@@ -134,6 +134,10 @@ jobs:
           export/android/java_sdk_path = "$JAVA_HOME"
           export/android/debug_keystore = "$HOME/.android/debug.keystore"
           SETTINGS
+
+          echo "EditorSettings criado em: $HOME/.config/godot/editor_settings-4.3.tres"
+          cat "$HOME/.config/godot/editor_settings-4.3.tres"
+          test -s "$HOME/.config/godot/editor_settings-4.3.tres"
 
           # Variáveis oficiais do Godot; também cobrem qualquer preset que sobrescreva o keystore.
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$HOME/.android/debug.keystore" >> "$GITHUB_ENV"
